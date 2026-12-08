@@ -1,0 +1,94 @@
+<?php
+require_once 'config.php';
+
+$id = validId($_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST['id'] ?? null) : ($_GET['id'] ?? null));
+
+if ($id === false) {
+    notFound();
+}
+
+$stmt = $pdo->prepare('SELECT * FROM equipment WHERE id = :id');
+$stmt->execute(['id' => $id]);
+$record = $stmt->fetch();
+
+if (!$record) {
+    notFound();
+}
+
+$values = [
+    'equipment_name' => (string) $record['equipment_name'],
+    'brand' => (string) $record['brand'],
+    'storage_location' => (string) $record['storage_location'],
+    'quantity' => (string) $record['quantity']
+];
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    checkCsrf();
+
+    $values['equipment_name'] = input('equipment_name');
+    $values['brand'] = input('brand');
+    $values['storage_location'] = input('storage_location');
+    $values['quantity'] = input('quantity');
+
+    $errors = validateInput($values);
+
+    if (!$errors) {
+        $values['id'] = $id;
+        $stmt = $pdo->prepare('UPDATE equipment SET equipment_name = :equipment_name, brand = :brand, storage_location = :storage_location, quantity = :quantity WHERE id = :id');
+        $stmt->execute($values);
+        redirectToList();
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Record | Equipment Information System</title>
+</head>
+<body>
+    <h1>Edit Record</h1>
+
+    <?php if ($errors): ?>
+        <ul>
+            <?php foreach ($errors as $error): ?>
+                <li><?= e($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+    <form method="post" action="edit.php">
+        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+        <input type="hidden" name="id" value="<?= e($id) ?>">
+        <p>
+            <label for="equipment_name">Equipment Name</label><br>
+            <input id="equipment_name" name="equipment_name" type="text" maxlength="150" required
+                value="<?= e($values['equipment_name']) ?>">
+        </p>
+
+        <p>
+            <label for="brand">Brand</label><br>
+            <input id="brand" name="brand" type="text" maxlength="100" required
+                value="<?= e($values['brand']) ?>">
+        </p>
+
+        <p>
+            <label for="storage_location">Storage Location</label><br>
+            <input id="storage_location" name="storage_location" type="text" maxlength="50" required
+                value="<?= e($values['storage_location']) ?>">
+        </p>
+
+        <p>
+            <label for="quantity">Quantity</label><br>
+            <input id="quantity" name="quantity" type="number" min="0" max="2147483647" step="1" required
+                value="<?= e($values['quantity']) ?>">
+        </p>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <p><a href="index.php">Cancel</a></p>
+</body>
+</html>
