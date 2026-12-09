@@ -48,7 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Record | Equipment Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -83,33 +84,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="id" value="<?= e($id) ?>">
                 <p>
-                    <label for="equipment_name">Equipment Name</label><br>
-                    <input id="equipment_name" name="equipment_name" type="text" maxlength="150" required
+                    <label class="form-label" for="equipment_name">Equipment Name</label>
+                    <input class="form-control" id="equipment_name" name="equipment_name" type="text" maxlength="150" required
                         value="<?= e($values['equipment_name']) ?>">
                 </p>
 
                 <p>
-                    <label for="brand">Brand</label><br>
-                    <input id="brand" name="brand" type="text" maxlength="100" required
+                    <label class="form-label" for="brand">Brand</label>
+                    <input class="form-control" id="brand" name="brand" type="text" maxlength="100" required
                         value="<?= e($values['brand']) ?>">
                 </p>
 
                 <p>
-                    <label for="storage_location">Storage Location</label><br>
-                    <input id="storage_location" name="storage_location" type="text" maxlength="50" required
+                    <label class="form-label" for="storage_location">Storage Location</label>
+                    <input class="form-control" id="storage_location" name="storage_location" type="text" maxlength="50" required
                         value="<?= e($values['storage_location']) ?>">
                 </p>
 
                 <p>
-                    <label for="quantity">Quantity</label><br>
-                    <input id="quantity" name="quantity" type="number" min="0" max="2147483647" step="1" required
+                    <label class="form-label" for="quantity">Quantity</label>
+                    <input class="form-control" id="quantity" name="quantity" type="number" min="0" max="2147483647" step="1" required
                         value="<?= e($values['quantity']) ?>">
                 </p>
 
-                <button type="submit">Save Changes</button>
+                <button class="btn" type="submit">Save Changes</button>
             </form>
 
-            <p><a href="index.php">Cancel</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Cancel</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>
