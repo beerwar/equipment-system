@@ -24,3 +24,7 @@ http://localhost/equipment-system/index.php
 ## Features
 
 Create, list, view, edit, and delete records. Quantity must be a whole number greater than or equal to zero. PHP checks required fields and case rules on both forms. Deletion requires confirmation.
+
+## Website interface
+
+The record list supports search and column sorting. Forms and tables adapt to small screens, and the navigation links back to the compilation and other systems.
